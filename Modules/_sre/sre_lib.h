@@ -1798,6 +1798,10 @@ SRE(search)(SRE_STATE* state, SRE_CODE* pattern)
             charset = pattern + 5;
 
         pattern += 1 + pattern[1];
+
+        if (!prefix_len && !charset && pattern[0] == SRE_OP_REPEAT_ONE &&
+            pattern[2] >= 1 && pattern[4] == SRE_OP_IN)
+            charset = pattern + 6;
     }
 
     TRACE(("prefix = %p %zd %zd\n",
